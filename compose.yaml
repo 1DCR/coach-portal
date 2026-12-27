@@ -1,7 +1,7 @@
 services:
   db:
     image: postgres:17-alpine
-    environment:
+    environment: &postgres-settings
       POSTGRES_DB: ${POSTGRES_DB:-coach_portal}
       POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
@@ -11,6 +11,29 @@ services:
       - coach_data:/var/lib/postgresql/data
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    environment:
+      <<: *postgres-settings
+      HOST: 0.0.0.0
+      PORT: '3000'
+      POSTGRES_HOST: db
+      POSTGRES_PORT: '5432'
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - '127.0.0.1:${PORT:-3000}:3000'
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/exercise-types').then(res => process.exit(res.ok ? 0 : 1), () => process.exit(1))"
       interval: 2s
       timeout: 3s
       retries: 20

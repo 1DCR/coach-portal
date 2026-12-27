@@ -10,26 +10,33 @@ Coach Portal is a workout planner built for the TRVP-017 coursework assignment. 
 
 ## Requirements
 
-- Node.js 22.18 or later with npm
-- Docker with Docker Compose, or an existing PostgreSQL instance
+- Docker with Docker Compose for the container setup
+- Node.js 22.18 or later with npm for the optional host setup
 
-## Run locally
+## Run with Docker
 
 1. Copy `.env.example` to `.env` and set `POSTGRES_PASSWORD`.
-2. Start the database and application from the project directory.
+2. With Docker running, run this command from the project directory.
 
    ```sh
-   docker compose up -d --wait db
-   npm ci
-   npm run build
-   npm start
+   docker compose up --build -d --wait
    ```
 
 3. Open [http://127.0.0.1:3000](http://127.0.0.1:3000).
 
-The application initializes the database and loads demo data on its first run. For an existing Docker volume, use the PostgreSQL credentials already configured for that database.
+Compose builds the application image and starts both the application and PostgreSQL. The application initializes the database and loads demo data on its first run. If you already have a PostgreSQL volume, keep its existing credentials in `.env`.
 
-To use an existing PostgreSQL instance, set `DATABASE_URL` in `.env` and run the three `npm` commands above.
+`docker compose down` stops both services and preserves the database volume. Set `PORT` in `.env` to use a different local web port.
+
+## Run the application on the host
+
+Prepare `.env` as above and start just PostgreSQL with `docker compose up -d --wait db`. To connect to an existing PostgreSQL instance, set `DATABASE_URL` in `.env`.
+
+```sh
+npm ci
+npm run build
+npm start
+```
 
 ## REST API
 
