@@ -1,6 +1,6 @@
 # Coach Portal
 
-Coach Portal is a workout planner built for the TRVP-017 coursework assignment. Coaches can manage workouts, add and move exercises, and create exercise types. The server checks each workout’s time and difficulty limits before saving changes.
+Coach Portal is a workout planner built for the TRVP-017 homework assignment. Coaches can manage workouts, add and move exercises, and create exercise types. The server checks each workout’s time and difficulty limits before saving changes.
 
 ## Stack
 
